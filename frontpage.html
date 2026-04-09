@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#FF007F">
+    <title>UniBorrow | Classroom System</title>
+    <link rel="stylesheet" href="frontpage.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Kitchenlab<span>Borrow</span></div>
+        <ul class="nav-links">
+            <li class="active" onclick="showSection('requisition')">Request Item</li>
+            <li onclick="showSection('inventory')">Inventory</li>
+            <li onclick="showSection('logs')">Return Tracking</li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <section id="requisition" class="content-section">
+            <div class="card">
+                <h2>Borrow Request</h2>
+                <p class="subtitle">Enter details to borrow classroom equipment.</p>
+                <form id="borrowForm">
+                    <div class="input-group">
+                        <label>Student Full Name</label>
+                        <input type="text" id="studentName" placeholder="" required>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Item Selection</label>
+                            <select id="itemSelect" required>
+                                <option value="" disabled selected>Select an Item</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Return Due Date</label>
+                            <input type="date" id="dueDate" required>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-primary" onclick="submitRequest()">Submit Borrow Request</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="inventory" class="content-section hidden">
+            <div class="card wide">
+                <h2>Classroom Inventory</h2>
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>Item Description</th>
+                            <th>Total Stock</th>
+                            <th>In Use</th>
+                            <th>Status</th> 
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryBody">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="logs" class="content-section hidden">
+            <div class="card wide">
+                <h2>Transaction History</h2>
+                <div id="logList">
+                    </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="frontpage.js"></script>
+</body>
+</html>

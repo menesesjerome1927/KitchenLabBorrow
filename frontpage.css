@@ -1,0 +1,249 @@
+/* Modern Elegant "Pink" Theme Variables */
+:root {
+    --primary: #FF007F;         /* Vibrant Pink */
+    --primary-hover: #E60073;
+    --bg-light: #FFF5F9;        /* Softest Pink backdrop */
+    --card-bg: #FFFFFF;
+    --text-main: #2D2D2D;       /* Dark charcoal for readability */
+    --text-sub: #8E8E8E;        /* Muted gray */
+    --border: #FCE4EC;          /* Very light pink border */
+    --success: #27AE60;
+    --danger: #FF4D4D;
+    --radius: 20px;             /* Extra rounded for a friendly, modern look */
+    --shadow: 0 15px 35px rgba(255, 0, 127, 0.08); /* Pink-tinted shadow */
+}
+
+* {
+    box-sizing: border-box;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Navbar: Bold & Clean */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 10%;
+    background: var(--card-bg);
+    border-bottom: 2px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary);
+    font-style: italic; /* Mimics the script font feel */
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+    margin: 0;
+}
+
+.nav-links li {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-main);
+    position: relative;
+}
+
+.nav-links li:after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    display: block;
+    margin-top: 5px;
+    right: 0;
+    background: var(--primary);
+    transition: width .3s ease;
+}
+
+.nav-links li.active:after, .nav-links li:hover:after {
+    width: 100%;
+    left: 0;
+    background: var(--primary);
+}
+
+/* Container */
+.container {
+    padding: 4rem 10%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Card Styling */
+.card {
+    background: var(--card-bg);
+    padding: 3rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid white; /* For a subtle pop */
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.card.wide {
+    max-width: 1000px;
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    letter-spacing: -1px;
+}
+
+.subtitle {
+    color: var(--text-sub);
+    margin-bottom: 2rem;
+    font-weight: 500;
+}
+
+/* Form Controls */
+.input-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.6rem;
+    color: var(--primary);
+}
+
+input, select {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-size: 1rem;
+    background: #FFF;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 5px rgba(255, 0, 127, 0.1);
+}
+
+.input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+/* The Iconic Pink Button */
+.btn-primary {
+    width: 100%;
+    padding: 1.2rem;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 50px; /* Pill shaped like the "Shop Now" button */
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    margin-top: 1rem;
+    box-shadow: 0 8px 20px rgba(255, 0, 127, 0.2);
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(255, 0, 127, 0.3);
+}
+
+/* Modern Tables */
+.modern-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+}
+
+.modern-table th {
+    text-align: left;
+    padding: 1rem;
+    color: var(--text-sub);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--border);
+}
+
+.modern-table td {
+    padding: 1.5rem 1rem;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+}
+
+/* Dynamic Badges */
+.status-avail {
+    color: var(--success);
+    background: #E8F8F0;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.status-borrowed {
+    color: var(--primary);
+    background: var(--bg-light);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+/* Transaction Logs */
+.log-item {
+    padding: 1.5rem;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.log-item strong {
+    font-size: 1.1rem;
+    display: block;
+}
+
+.hidden { display: none; }
+
+/* Mobile View */
+@media (max-width: 768px) {
+    .input-row { grid-template-columns: 1fr; }
+    .container { padding: 2rem 5%; }
+    .nav-links { display: none; } /* Mobile menu needed for real projects */
+}
